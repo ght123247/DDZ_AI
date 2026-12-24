@@ -11,6 +11,12 @@ from training.env.encodings_v2 import (
     build_action_features_v2,
     build_state_v2,
 )
+from training.env.encodings_v3 import (
+    ACTION_DIM as ACTION_DIM_V3,
+    STATE_DIM as STATE_DIM_V3,
+    build_action_features_v3,
+    build_state_v3,
+)
 from rules.engine import (
     HandType,
     Move as RuleMove,
@@ -49,9 +55,9 @@ class DDZEnv:
     """
 
     def __init__(self, seed: Optional[int] = None, encoding: str = "v2") -> None:
-        if encoding not in ("v1", "v2"):
+        if encoding not in ("v1", "v2", "v3"):
             raise ValueError(f"unknown encoding {encoding!r}")
-        # v1: 旧的 40 维状态 + 26 维动作（仅用于兼容旧 checkpoint）；v2: 记牌 + 历史 + 手牌结构的新编码
+        # v1: 旧 40/26；v2: 371/48；v3: 397/53（含显式战术标志）
         self.encoding = encoding
         self._rng = np.random.default_rng(seed)
         self._internal_state: Optional[RuleGameState] = None
@@ -86,7 +92,7 @@ class DDZEnv:
         """执行当前玩家在合法动作列表中的索引。"""
         assert not self._done, "episode already finished"
 
-        if self.encoding == "v2":
+        if self.encoding in ("v2", "v3"):
             moves = self.get_current_legal_moves()
         else:
             self.get_legal_actions()
@@ -132,7 +138,7 @@ class DDZEnv:
 
         v2 路径直接缓存规则层 Move 列表，跳过无用的 v1 Action 对象构造。
         """
-        if self.encoding == "v2":
+        if self.encoding in ("v2", "v3"):
             if self._moves_cache is None:
                 assert self._internal_state is not None, "internal game state is not initialized"
                 self._moves_cache = generateAllLegalMoves_from_state(self._internal_state)
@@ -145,6 +151,9 @@ class DDZEnv:
         return self._enumerate_legal_actions()
 
     def encode_state(self) -> np.ndarray:
+        if self.encoding == "v3":
+            assert self._internal_state is not None
+            return build_state_v3(self._internal_state, self._played_abs, self._bombs_abs)
         if self.encoding == "v2":
             assert self._internal_state is not None
             return build_state_v2(self._internal_state, self._played_abs, self._bombs_abs)
@@ -153,13 +162,21 @@ class DDZEnv:
 
     @property
     def state_dim(self) -> int:
+        if self.encoding == "v3":
+            return STATE_DIM_V3
         return STATE_DIM_V2 if self.encoding == "v2" else 40
 
     @property
     def action_dim(self) -> int:
+        if self.encoding == "v3":
+            return ACTION_DIM_V3
         return ACTION_DIM_V2 if self.encoding == "v2" else 26
 
     def encode_actions(self, actions: Optional[List[Action]] = None) -> np.ndarray:
+        if self.encoding == "v3":
+            assert self._internal_state is not None
+            moves = self.get_current_legal_moves()
+            return build_action_features_v3(self._internal_state, moves, self._played_abs)
         if self.encoding == "v2":
             assert self._internal_state is not None
             moves = self.get_current_legal_moves()

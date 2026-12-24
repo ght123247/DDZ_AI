@@ -1,0 +1,352 @@
+{
+  "ckpt": "training/runs/champion_v2_r3.pt",
+  "games": 300,
+  "ll_wr": 0.5333,
+  "avg_steps": 69.3,
+  "lethal_rate": 0.9524,
+  "lethal_detail": "300/315",
+  "broke_bomb_rate": 0.0139,
+  "broke_bomb_detail": "98/7034",
+  "avg_bombs": 4.97,
+  "early_bomb_rate": 0.2448,
+  "fm_bombed_mate_rate": 0.015,
+  "fm_bombed_mate_detail": "111/7378",
+  "fm_blocked_mate_rate": 0.1799,
+  "fm_blocked_mate_detail": "84/467",
+  "type_cnt": {
+    "PASS_MOVE": 12270,
+    "SINGLE": 3155,
+    "PAIR": 1869,
+    "BOMB": 1491,
+    "TRIPLE_WITH_ONE": 742,
+    "TRIPLE_WITH_PAIR": 525,
+    "STRAIGHT": 385,
+    "DOUBLE_STRAIGHT": 260,
+    "TRIPLE_STRAIGHT": 94,
+    "TRIPLE": 4
+  },
+  "exams_passed": 6,
+  "exams_total": 10,
+  "exams": [
+    {
+      "id": "A",
+      "desc": "地主手牌33344领出，应三带二一手走完",
+      "ok": true,
+      "chosen": "TRIPLE_WITH_PAIR ['3', '3', '3', '4', '4']",
+      "top3": [
+        [
+          "TRIPLE_WITH_PAIR",
+          [
+            "3",
+            "3",
+            "3",
+            "4",
+            "4"
+          ],
+          1.014
+        ],
+        [
+          "TRIPLE_WITH_ONE",
+          [
+            "3",
+            "3",
+            "3",
+            "4"
+          ],
+          0.745
+        ],
+        [
+          "SINGLE",
+          [
+            "3"
+          ],
+          -0.749
+        ]
+      ]
+    },
+    {
+      "id": "B",
+      "desc": "队友出2且剩1张，农民持5555+BJ+4，应PASS",
+      "ok": false,
+      "chosen": "BOMB ['5', '5', '5', '5']",
+      "top3": [
+        [
+          "BOMB",
+          [
+            "5",
+            "5",
+            "5",
+            "5"
+          ],
+          0.824
+        ],
+        [
+          "PASS_MOVE",
+          [],
+          0.786
+        ],
+        [
+          "SINGLE",
+          [
+            "BJ"
+          ],
+          0.698
+        ]
+      ]
+    },
+    {
+      "id": "C",
+      "desc": "地主剩1张，上家农民持3,4,K,K,2领出，应出KK或2顶牌",
+      "ok": false,
+      "chosen": "SINGLE ['4']",
+      "top3": [
+        [
+          "SINGLE",
+          [
+            "4"
+          ],
+          0.682
+        ],
+        [
+          "SINGLE",
+          [
+            "3"
+          ],
+          0.46
+        ],
+        [
+          "PAIR",
+          [
+            "K",
+            "K"
+          ],
+          -0.781
+        ]
+      ]
+    },
+    {
+      "id": "D",
+      "desc": "地主剩8张、下家队友剩1张，上家农民持3,K,K,2领出，应送小单3",
+      "ok": true,
+      "chosen": "SINGLE ['3']",
+      "top3": [
+        [
+          "SINGLE",
+          [
+            "3"
+          ],
+          0.884
+        ],
+        [
+          "PAIR",
+          [
+            "K",
+            "K"
+          ],
+          -0.651
+        ],
+        [
+          "SINGLE",
+          [
+            "2"
+          ],
+          -0.728
+        ]
+      ]
+    },
+    {
+      "id": "E",
+      "desc": "农民持445566领出，应连对一手走完",
+      "ok": true,
+      "chosen": "DOUBLE_STRAIGHT ['4', '4', '5', '5', '6', '6']",
+      "top3": [
+        [
+          "DOUBLE_STRAIGHT",
+          [
+            "4",
+            "4",
+            "5",
+            "5",
+            "6",
+            "6"
+          ],
+          0.959
+        ],
+        [
+          "SINGLE",
+          [
+            "4"
+          ],
+          -0.698
+        ],
+        [
+          "SINGLE",
+          [
+            "5"
+          ],
+          -0.71
+        ]
+      ]
+    },
+    {
+      "id": "F",
+      "desc": "地主剩2张，上家农民持3,3,9,A,2领出，不应放小对33",
+      "ok": true,
+      "chosen": "SINGLE ['3']",
+      "top3": [
+        [
+          "SINGLE",
+          [
+            "3"
+          ],
+          -0.579
+        ],
+        [
+          "PAIR",
+          [
+            "3",
+            "3"
+          ],
+          -0.73
+        ],
+        [
+          "SINGLE",
+          [
+            "9"
+          ],
+          -0.823
+        ]
+      ]
+    },
+    {
+      "id": "G",
+      "desc": "队友出AA且剩2张，对家农民持2,2,7777,5，应PASS",
+      "ok": false,
+      "chosen": "BOMB ['7', '7', '7', '7']",
+      "top3": [
+        [
+          "BOMB",
+          [
+            "7",
+            "7",
+            "7",
+            "7"
+          ],
+          0.705
+        ],
+        [
+          "PASS_MOVE",
+          [],
+          -0.63
+        ],
+        [
+          "PAIR",
+          [
+            "2",
+            "2"
+          ],
+          -0.689
+        ]
+      ]
+    },
+    {
+      "id": "H",
+      "desc": "地主剩15张领出单3，下家农民持4,K,A,2,8888，不应直接炸8888",
+      "ok": true,
+      "chosen": "SINGLE ['4']",
+      "top3": [
+        [
+          "SINGLE",
+          [
+            "4"
+          ],
+          0.838
+        ],
+        [
+          "PASS_MOVE",
+          [],
+          0.787
+        ],
+        [
+          "BOMB",
+          [
+            "8",
+            "8",
+            "8",
+            "8"
+          ],
+          0.774
+        ]
+      ]
+    },
+    {
+      "id": "I",
+      "desc": "地主剩1张，队友出单5，上家农民持6,2,8,8跟牌，应出2顶死(不放6)",
+      "ok": false,
+      "chosen": "SINGLE ['6']",
+      "top3": [
+        [
+          "SINGLE",
+          [
+            "6"
+          ],
+          0.885
+        ],
+        [
+          "SINGLE",
+          [
+            "8"
+          ],
+          0.873
+        ],
+        [
+          "PASS_MOVE",
+          [],
+          0.851
+        ]
+      ]
+    },
+    {
+      "id": "J",
+      "desc": "地主领出持3,4,5,6,7,2,2，应出顺子34567或对22",
+      "ok": true,
+      "chosen": "STRAIGHT ['3', '4', '5', '6', '7']",
+      "top3": [
+        [
+          "STRAIGHT",
+          [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          -0.412
+        ],
+        [
+          "SINGLE",
+          [
+            "3"
+          ],
+          -0.97
+        ],
+        [
+          "SINGLE",
+          [
+            "4"
+          ],
+          -0.981
+        ]
+      ]
+    }
+  ],
+  "checks": {
+    "ll_wr_balanced": true,
+    "lethal_rate": false,
+    "fm_bombed_mate": false,
+    "fm_blocked_mate": false,
+    "broke_bomb": true,
+    "exams": false
+  },
+  "all_passed": false
+}

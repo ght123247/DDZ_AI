@@ -1,0 +1,204 @@
+{
+  "encoding": "v3",
+  "model_type": "resq",
+  "arch": {
+    "state_hidden": 384,
+    "action_hidden": 192,
+    "head_hidden": 384
+  },
+  "state_dim": 397,
+  "action_dim": 53,
+  "bidder_dim": 80,
+  "total_cards": 108,
+  "hand_size_max": 33,
+  "history_len": 8,
+  "rank_order": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "J",
+    "Q",
+    "K",
+    "A",
+    "2",
+    "BJ",
+    "RJ"
+  ],
+  "max_count": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    2,
+    2
+  ],
+  "hand_type_order": [
+    "PASS_MOVE",
+    "SINGLE",
+    "PAIR",
+    "TRIPLE",
+    "TRIPLE_WITH_ONE",
+    "TRIPLE_WITH_PAIR",
+    "STRAIGHT",
+    "DOUBLE_STRAIGHT",
+    "TRIPLE_STRAIGHT",
+    "BOMB",
+    "ROCKET"
+  ],
+  "role_names": [
+    "landlord",
+    "farmer_down",
+    "farmer_mid",
+    "farmer_up"
+  ],
+  "role_routing": "role_idx = (current_player - landlord_id) % 4",
+  "state_layout": {
+    "hand": [
+      0,
+      15
+    ],
+    "hand_ge": [
+      15,
+      75
+    ],
+    "unseen": [
+      75,
+      90
+    ],
+    "played_rel": [
+      90,
+      150
+    ],
+    "bottom_cards": [
+      150,
+      165
+    ],
+    "cards_left_rel": [
+      165,
+      169
+    ],
+    "landlord_rel": [
+      169,
+      173
+    ],
+    "last_counts": [
+      173,
+      188
+    ],
+    "last_type": [
+      188,
+      199
+    ],
+    "last_player_rel": [
+      199,
+      203
+    ],
+    "last_is_teammate": [
+      203,
+      204
+    ],
+    "is_new_round": [
+      204,
+      205
+    ],
+    "consecutive_passes": [
+      205,
+      206
+    ],
+    "bombs_played_rel": [
+      206,
+      210
+    ],
+    "progress": [
+      210,
+      211
+    ],
+    "history": [
+      211,
+      371
+    ],
+    "cards_left_exact": [
+      371,
+      387
+    ],
+    "tactical_flags": [
+      387,
+      393
+    ],
+    "control_flags": [
+      393,
+      397
+    ]
+  },
+  "action_layout": {
+    "type": [
+      0,
+      11
+    ],
+    "counts": [
+      11,
+      26
+    ],
+    "remaining": [
+      26,
+      41
+    ],
+    "scalars": [
+      41,
+      48
+    ],
+    "tactical": [
+      48,
+      53
+    ]
+  },
+  "models": {
+    "landlord": {
+      "file": "ddz_landlord.onnx",
+      "path": "training/export/ddz_landlord.onnx",
+      "size_mb": 5.16,
+      "max_abs_diff": 5.96e-07,
+      "latency_ms_a30": 0.247
+    },
+    "farmer_down": {
+      "file": "ddz_farmer_down.onnx",
+      "path": "training/export/ddz_farmer_down.onnx",
+      "size_mb": 5.16,
+      "max_abs_diff": 7.153e-07,
+      "latency_ms_a30": 0.395
+    },
+    "farmer_mid": {
+      "file": "ddz_farmer_mid.onnx",
+      "path": "training/export/ddz_farmer_mid.onnx",
+      "size_mb": 5.16,
+      "max_abs_diff": 7.153e-07,
+      "latency_ms_a30": 0.246
+    },
+    "farmer_up": {
+      "file": "ddz_farmer_up.onnx",
+      "path": "training/export/ddz_farmer_up.onnx",
+      "size_mb": 5.16,
+      "max_abs_diff": 8.345e-07,
+      "latency_ms_a30": 0.246
+    }
+  },
+  "bidder_model": {
+    "file": "ddz_bidder.onnx",
+    "input": "hand_feat: float32[batch, 80]",
+    "output": "win_prob: float32[batch]"
+  }
+}

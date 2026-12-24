@@ -44,6 +44,7 @@ training/runs/**/pool/
 training/runs/**/actor_weights.pt
 training/runs/**/ckpt_*.pt
 training/runs/**/latest.pt
+training/runs/champion_v2_r3.pt
 training/env/tests/ts_oracle/_build/
 p.out
 

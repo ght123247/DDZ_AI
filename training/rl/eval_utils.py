@@ -1,13 +1,15 @@
-"""对战策略与评估：模型 / 随机 / 规则策略，用于 baseline 评估和训练期间的监控。"""
+"""对战策略与评估：支持单网 / 双网 / 4 角色跨编码（v2/v3）公平互测。"""
 from __future__ import annotations
 
-from typing import Callable, Dict, Optional
+from typing import Dict, Optional, Sequence
 
 import numpy as np
 import torch
 
 from training.env.ddz_env import DDZEnv
-from training.models.q_net import QNet, load_role_nets
+from training.env.encodings_v2 import build_action_features_v2, build_state_v2
+from training.env.encodings_v3 import build_action_features_v3, build_state_v3
+from training.models.q_net import load_four_nets
 from training.policies.rule_based import RuleBasedConfig, RuleBasedPolicy
 
 
@@ -34,28 +36,43 @@ class RulePolicy:
 class ModelPolicy:
     def __init__(
         self,
-        net: QNet,
+        nets: Sequence[torch.nn.Module],
         device: str = "cpu",
         name: str = "model",
-        farmer_net: Optional[QNet] = None,
+        encoding: str = "v3",
     ) -> None:
-        self.landlord_net = net.to(device).eval()
-        self.farmer_net = (farmer_net if farmer_net is not None else net).to(device).eval()
+        assert len(nets) == 4
+        self.nets = tuple(n.to(device).eval() for n in nets)
         self.device = device
         self.name = name
+        self.encoding = encoding
 
     @classmethod
     def from_ckpt(cls, path: str, device: str = "cpu") -> "ModelPolicy":
-        ll, fm = load_role_nets(path, device)
-        return cls(ll, device, name=path, farmer_net=fm)
+        nets, enc = load_four_nets(path, device)
+        return cls(nets, device, name=path, encoding=enc)
+
+    def encode_for_env(self, env: DDZEnv):
+        st = env._internal_state
+        assert st is not None
+        moves = env.get_current_legal_moves()
+        if self.encoding == "v3":
+            s = build_state_v3(st, env._played_abs, env._bombs_abs)
+            a = build_action_features_v3(st, moves, env._played_abs)
+        elif self.encoding == "v2":
+            s = build_state_v2(st, env._played_abs, env._bombs_abs)
+            a = build_action_features_v2(st, moves)
+        else:
+            raise ValueError(f"unsupported encoding {self.encoding!r} in ModelPolicy")
+        role_idx = (st.current_player - st.landlord_id) & 3
+        return s, a, role_idx, moves
 
     @torch.no_grad()
     def act(self, env: DDZEnv) -> int:
-        s = torch.from_numpy(env.encode_state()).to(self.device)
-        a = torch.from_numpy(env.encode_actions()).to(self.device)
-        is_ll = env.get_player_roles()[env.get_current_player_index()] == "landlord"
-        net = self.landlord_net if is_ll else self.farmer_net
-        return int(torch.argmax(net.score_actions(s, a)).item())
+        s, a, role_idx, _ = self.encode_for_env(env)
+        st = torch.from_numpy(s).to(self.device)
+        ac = torch.from_numpy(a).to(self.device)
+        return int(torch.argmax(self.nets[role_idx].score_actions(st, ac)).item())
 
 
 def play_game(env: DDZEnv, landlord_policy, farmer_policy, seed: int) -> str:
@@ -71,7 +88,7 @@ def play_game(env: DDZEnv, landlord_policy, farmer_policy, seed: int) -> str:
 
 def evaluate(agent, opponent, num_games: int, seed: int = 12345) -> Dict[str, float]:
     """agent 分别担任地主（对 3 个 opponent 农民）和农民（对 1 个 opponent 地主）的胜率。"""
-    env = DDZEnv(encoding="v2")
+    env = DDZEnv(encoding="v3")
     wins_ll = wins_fm = 0
     for g in range(num_games):
         if play_game(env, agent, opponent, seed + g) == "landlord":
