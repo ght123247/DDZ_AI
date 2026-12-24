@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# 虚拟环境
+/venv/
+/env/
+/ENV/
+/.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# 历史/中间训练产物（最终冠军保留在 training/export/）
+training/checkpoints_rl/
+training/checkpoints_rl_smoke/
+training/checkpoints_rl_v2_smoke/
+training/runs/**/pool/
+training/runs/**/actor_weights.pt
+training/runs/**/ckpt_*.pt
+training/runs/**/latest.pt
+training/env/tests/ts_oracle/_build/
+p.out
+
+# 日志文件
+*.log
+
+# 操作系统
+.DS_Store
+Thumbs.db

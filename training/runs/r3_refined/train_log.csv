@@ -1,0 +1,2 @@
+time,step,samples,games,lr,loss_ll,loss_fm,recent_ll_wr,eval_rule_ll,eval_rule_fm
+2021,27167,13670430,231429,6.92e-05,0.3675,0.4832,0.545,0.942,0.892
