@@ -1,0 +1,102 @@
+{
+  "play_ckpt": "training/runs/v4_r18_fm_br/anchor_r18.pt",
+  "bidder_ckpt": "training/runs/v4_b6_mse/bidder.pt",
+  "loss": "mse",
+  "rounds": [
+    {
+      "round": 1,
+      "samples": 280000,
+      "val_mse": 3.26798
+    },
+    {
+      "round": 2,
+      "samples": 280000,
+      "val_mse": 3.82063
+    },
+    {
+      "round": 3,
+      "samples": 280000,
+      "val_mse": 4.92358
+    }
+  ],
+  "eval_vs_random": {
+    "opponent": "random",
+    "deals": 1000,
+    "total_player_games": 4000,
+    "avg_pts_per_game": 0.5577,
+    "bid_landlord_rate": 0.5965,
+    "bid_landlord_wr": 0.5432,
+    "avg_deal_bid": 4.92,
+    "bid_dist": {
+      "0": 333,
+      "1": 81,
+      "2": 0,
+      "3": 3,
+      "4": 13,
+      "5": 2372
+    },
+    "strength_bid_calib": [
+      {
+        "avg_strength": 16.3,
+        "avg_bid": 4.057
+      },
+      {
+        "avg_strength": 19.36,
+        "avg_bid": 4.168
+      },
+      {
+        "avg_strength": 21.48,
+        "avg_bid": 4.308
+      },
+      {
+        "avg_strength": 23.63,
+        "avg_bid": 4.359
+      },
+      {
+        "avg_strength": 27.62,
+        "avg_bid": 4.524
+      }
+    ],
+    "eval_secs": 40.1
+  },
+  "eval_vs_heuristic": {
+    "opponent": "heuristic",
+    "deals": 1000,
+    "total_player_games": 4000,
+    "avg_pts_per_game": 0.0875,
+    "bid_landlord_rate": 0.2515,
+    "bid_landlord_wr": 0.5765,
+    "avg_deal_bid": 5.0,
+    "bid_dist": {
+      "0": 141,
+      "1": 60,
+      "2": 0,
+      "3": 0,
+      "4": 6,
+      "5": 1006
+    },
+    "strength_bid_calib": [
+      {
+        "avg_strength": 16.4,
+        "avg_bid": 3.992
+      },
+      {
+        "avg_strength": 19.61,
+        "avg_bid": 3.93
+      },
+      {
+        "avg_strength": 21.59,
+        "avg_bid": 4.174
+      },
+      {
+        "avg_strength": 23.74,
+        "avg_bid": 4.436
+      },
+      {
+        "avg_strength": 28.01,
+        "avg_bid": 4.547
+      }
+    ],
+    "eval_secs": 40.3
+  }
+}

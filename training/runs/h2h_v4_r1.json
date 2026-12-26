@@ -1,0 +1,29 @@
+{
+  "agent": "training/runs/v4_r1/anchor_r1.pt",
+  "results": [
+    {
+      "opponent": "random",
+      "games_per_role": 400,
+      "as_landlord": 1.0,
+      "as_farmers": 0.9975,
+      "overall": 0.9988,
+      "ci95": 0.0024
+    },
+    {
+      "opponent": "rule_advanced",
+      "games_per_role": 400,
+      "as_landlord": 0.9925,
+      "as_farmers": 0.9825,
+      "overall": 0.9875,
+      "ci95": 0.0077
+    },
+    {
+      "opponent": "rule_strong",
+      "games_per_role": 400,
+      "as_landlord": 0.9125,
+      "as_farmers": 0.82,
+      "overall": 0.8662,
+      "ci95": 0.0236
+    }
+  ]
+}

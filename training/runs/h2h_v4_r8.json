@@ -1,0 +1,61 @@
+{
+  "agent": "training/runs/v4_r8_mse/anchor_r8.pt",
+  "results": [
+    {
+      "opponent": "training/runs/v4_r7/anchor_r7.pt",
+      "games_per_role": 992,
+      "as_landlord": 0.5786,
+      "as_farmers": 0.4395,
+      "overall": 0.5091,
+      "ci95": 0.022
+    },
+    {
+      "opponent": "training/runs/v4_r6/anchor_r6.pt",
+      "games_per_role": 992,
+      "as_landlord": 0.5696,
+      "as_farmers": 0.4365,
+      "overall": 0.503,
+      "ci95": 0.022
+    },
+    {
+      "opponent": "training/runs/v4_r5/anchor_r5.pt",
+      "games_per_role": 992,
+      "as_landlord": 0.5877,
+      "as_farmers": 0.4254,
+      "overall": 0.5066,
+      "ci95": 0.022
+    },
+    {
+      "opponent": "training/runs/v4_r4/anchor_r4.pt",
+      "games_per_role": 992,
+      "as_landlord": 0.5736,
+      "as_farmers": 0.4325,
+      "overall": 0.503,
+      "ci95": 0.022
+    },
+    {
+      "opponent": "random",
+      "games_per_role": 992,
+      "as_landlord": 0.999,
+      "as_farmers": 0.998,
+      "overall": 0.9985,
+      "ci95": 0.0017
+    },
+    {
+      "opponent": "rule_advanced",
+      "games_per_role": 992,
+      "as_landlord": 0.996,
+      "as_farmers": 0.9808,
+      "overall": 0.9884,
+      "ci95": 0.0047
+    },
+    {
+      "opponent": "rule_strong",
+      "games_per_role": 992,
+      "as_landlord": 0.9385,
+      "as_farmers": 0.8337,
+      "overall": 0.8861,
+      "ci95": 0.014
+    }
+  ]
+}

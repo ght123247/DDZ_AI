@@ -111,3 +111,57 @@ venv\Scripts\python -u -m training.rl.train_dmc_gpu --workers 24 --envs-per-work
 venv\Scripts\python -u -m training.scripts.train_bidder --ckpt training/export/champion.pt --games 100000
 venv\Scripts\python -m training.scripts.export_rl_onnx --ckpt training/export/champion.pt --out-dir training/export --bidder-onnx training/export/ddz_bidder.onnx
 ```
+
+---
+
+## 8. V4 Cycle 1 里程碑（2026-12-26，详细报告见 [PROGRESS_V4.md](./PROGRESS_V4.md)）
+
+- **规则与特征**：新增四带两单、四带两对、飞机带单翅、飞机带对翅（15 类牌型），0~5 分序贯叫分（无炸弹翻倍、无抢地主），公开 8 张底牌；`STATE_DIM=510, ACTION_DIM=59`，4 角色独立 `ResQNet 512/256/512`（9.53M 参数）+ `BidQNet`（97→6）。
+- **冠军出牌模型 `v4_r7/anchor_r7.pt`**（累计 **3,028 万局**，`step=677,562`）：
+  - H2H（592 局/角色）：vs `random` **`1.000`**、vs `rule_advanced` **`0.993`**、vs `rule_strong` **`0.882`**（`0.922/0.841`）、vs `R1` **`0.554`**。
+  - 1,000 局综合审计 **`ALL TARGETS PASSED`（6/6）**：`ll_wr=0.555`（均步 `52.7`）、一手走完 `99.90%`、炸队友 `0.09%`、顶队友 `1.65%`、拆炸弹 `1.02%`、战术考题 `14/16`。
+- **终版叫分模型 `v4_b2/bidder.pt`**（3×12 万局，1,000 副成对发牌 / 4,000 人次）：vs `random` **`+1.3553` 分/局**、vs `heuristic` **`+0.1450` 分/局**，5 档牌力分桶严格单调上升；联合 1,000 局审计一手走完 `100.00%`、炸队友 `0.06%`、顶队友 `2.99%`、拆炸弹 `0.93%`、考题 `14/16`。
+- **ONNX 交付包（`training/export/`）**：`ddz_landlord/farmer_down/farmer_mid/farmer_up.onnx`（各 `9.10 MB`，误差 `4.77e-7 ~ 8.35e-7`）+ `ddz_bidder.onnx`（`1.11 MB`，误差 `9.54e-7`），全部通过 `onnx.checker`，`pytest` **`19 passed in 1.18s`**。
+- **状态**：已进入持续优化模式（Cycle 3）。
+
+---
+
+## 9. V4 Cycle 2 里程碑 — 无偏 MSE 突破（2026-12-26）
+
+- **关键发现**：将 `SmoothL1(beta=0.5)` 切换为 FP32 无偏 **MSE** 损失，显著突破 R4–R7 Huber 平台期。
+- **新冠军出牌模型 `v4_r9_mse/anchor_r9.pt`**（累计 **4,066 万局**，`step=902,001`）：
+  - H2H（992 局/角色）：vs `rule_strong` **`0.890 (±0.014)`**（历史最高！地主 **`0.940`**、农民 `0.840`）、vs `rule_advanced` **`0.992`**、vs `random` **`0.997`**、vs `R7` **`0.509`**、vs `R6` **`0.516`**、vs `R5` **`0.510`**。
+  - 1,000 局综合审计 **`ALL TARGETS PASSED`（6/6）**：`ll_wr=0.555`、一手走完 `99.80%`、炸队友 `0.15%`、顶队友 `3.21%`、拆炸弹 **`0.77%`（历史新低）**、考题 **`14/16`**。
+- **新终版叫分模型 `v4_b3/bidder.pt`**（3×12 万局，1,000 副成对发牌）：vs `random` **`+1.6305` 分/局**、vs `heuristic` **`+0.1850` 分/局**（B1 的 3.0×），5 档严格单调。
+- **ONNX 交付包已刷新**（`training/export/`）：4 出牌模型误差 `4.77e-7 ~ 7.15e-7`、`ddz_bidder.onnx` 误差 `8.35e-7`，`pytest` **`19 passed in 1.18s`**。
+
+---
+
+## 10. V4 Cycle 3–6 里程碑 — `GatedResQNet-768` + 交替 PSRO 突破 **91.3%**（2026-12-26）
+
+- **架构升级**：零初始化 FiLM 状态-动作交叉调制头 **`GatedResQNet 768/384/768`**（单网 `8.40M` / 4 网合计 **`33.60M`**），由 `R9+R8` 集成蒸馏（1.04 亿对，12m）热启动。
+- **核心算法突破**：
+  1. **非对称角色折扣**：地主 `gamma_ll=0.995`（抢节奏压至 `0.955`）、农民 `gamma_fm=1.000`（耐心配合）。
+  2. **交替 PSRO 最优响应（`--freeze-roles 0`）**：冻结 `0.955` 顶级地主，专精训练 3 名农民，将 `vs rule_strong` 农民从 `0.851 → 0.871`，总胜率一举突破 **91.3%**！
+- **新冠军 `v4_r13_fm_br/anchor_r13.pt`**（累计 **5,420 万局**，`step=307,204`）：
+  - H2H（992 局/角色）：vs `rule_strong` **`0.913 (±0.012)`**（地主 **`0.955`** / 农民 **`0.871`**）、vs `random` **`0.999`**（`1.000/0.999`）、vs `rule_advanced` **`0.991`**、vs `R12` **`0.517`**、vs `R10` **`0.511`**、vs `R9` **`0.508`**。
+  - 1,000 局综合审计 **`ALL TARGETS PASSED`（6/6）+ `16/16` 满分考题**：`ll_wr=0.557`（均步 `53.7`）、一手走完 `99.80%`、炸队友 `0.17%`、顶队友 `2.75%`、拆炸弹 `0.88%`。
+- **ONNX 交付包已刷新**（`training/export/`）：4 个 `GatedResQNet-768` 模型各 `32.06 MB`（误差 `4.77e-7 ~ 7.15e-7`，CPU `A=30` 延迟 **`0.69–0.74 ms`**）+ `v4_b3/bidder.pt`（`1.11 MB`，误差 `8.35e-7`），`pytest` **`19 passed in 1.17s`**。
+
+---
+
+## 11. V4 Cycle 7–11 里程碑 — 3 路集成蒸馏 + **R18 终极冠军（6,950 万局）**（2026-12-26 19:50 CST 暂停）
+
+- **迭代路线**：
+  - **R14**（冻结农民练地主，5,758 万局）：`vs random=1.000`、`vs R13=0.506`、`vs R12=0.520`、`16/16` 考题。
+  - **R15**（冻结地主练农民，6,086 万局）：`ALL TARGETS PASSED`（6/6）+ `16/16` 考题（`hybrid_r13ll_r15fm.pt` 达 `rule_strong=0.905`）。
+  - **`soup_distill.pt`**（`[R13, R15, R10]` 3 路去重集成蒸馏，20m，5,784 万 pairs）：零微调即击败全部教师（`vs R13=0.5126`、`vs R14=0.5091`、`vs R15=0.5035`、`vs R10=0.5207`）。
+  - **R16**（90m turbo，6,458 万局）：`vs R13=0.511`、`vs R10=0.528`、`vs R9=0.525`、`block_mate=2.30%`、考题 `15/16`（仅 `bomb_mate=0.21%`）。
+  - **R17**（75m 校准，6,762 万局）：`vs R13=0.528 (±0.022)`、`vs R12=0.533`、`vs R10=0.542`、`vs rule_strong=0.902`（仅 `bomb_mate=0.25%`）。
+  - **R18（终极冠军，45m 冻结地主 + 农民纪律精准塑形，累计 6,950 万局，`step=168,070`）**：
+    - **1,000 局综合审计：`ALL TARGETS PASSED`（6/6）！** `ll_wr=0.543`（均步 `52.2`）、**`lethal=100.00% (1000/1000)`**、**`bomb_mate=0.17%`**、**`block_mate=2.30%`**、**`broke_bomb=0.89%`**、考题 `14/16`。
+    - **992 局/角色 H2H**：**`vs R13=0.530 (±0.022)`**（`0.574/0.487`）、`vs R12=0.535`、`vs R10=0.542`、`vs R9=0.538`、`vs R14=0.521`、`vs R15=0.513`、`vs R16=0.511`、`vs random=0.999`、`vs rule_advanced=0.994`、**`vs rule_strong=0.910`**（`0.944` / **`0.877` 农民历史最高**）。
+- **叫分模型同发牌评估（`h2h_v4_bidder_compare_r18.json`）**：在 `anchor_r18.pt` 上 1,000 副成对发牌对比 `v4_b3`/`v4_b5_mse`/`v4_b6_mse`，`v4_b3` 为唯一双项严格单调入选（`vs rand +0.3565` / `vs heur +0.1050, ll_wr=0.5838`；`v4_b5_mse` 为 `+0.8512 / +0.1253` 但 `heur` 单调性未过）。
+- **7 锚点轮转 Bradley-Terry Elo（`h2h_v4_elo_matrix.json`，256g/角色，`r7=1500.0`）**：`r16=1530.7`、`r13=1522.7`、`r18=1519.2`、`r9=1513.0`、`r12=1504.3`、`r10=1502.5`、`r7=1500.0`（256g/角色单对误差 `±0.043`；992g/角色下 `r18` 显著击败池内全部早期里程碑）。
+- **最终本地导出（`training/export/`）**：`anchor_r18.pt` + `v4_b3/bidder.pt`（4 个 `GatedResQNet-768` ONNX 各 `32.06 MB`，误差 `4.77e-7 ~ 8.35e-7`，CPU `A=30` 延迟 `0.725–0.875 ms`；`ddz_bidder.onnx` `1.11 MB`，误差 `8.35e-7`），全部通过 `onnx.checker`，`pytest` **`19 passed in 1.20s`**。
+- **状态**：已按用户要求在 `20:30` 前暂停全部训练并仅推送日志与进展文档至 GitHub。

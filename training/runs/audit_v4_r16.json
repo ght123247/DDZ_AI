@@ -1,0 +1,593 @@
+{
+  "ckpt": "training/runs/v4_r16_soup/anchor_r16.pt",
+  "bidder_ckpt": null,
+  "games": 1000,
+  "ll_wr": 0.548,
+  "avg_steps": 52.0,
+  "lethal_rate": 0.998,
+  "lethal_detail": "1000/1002",
+  "broke_bomb_rate": 0.0086,
+  "broke_bomb_detail": "145/16836",
+  "broke_bomb_incl_42_rate": 0.0353,
+  "broke_bomb_incl_42_detail": "594/16836",
+  "avg_bombs": 4.3,
+  "early_bomb_rate": 0.2071,
+  "fm_bombed_mate_rate": 0.0021,
+  "fm_bombed_mate_detail": "40/19008",
+  "fm_blocked_mate_rate": 0.023,
+  "fm_blocked_mate_detail": "14/608",
+  "type_cnt": {
+    "PASS_MOVE": 30830,
+    "SINGLE": 6440,
+    "BOMB": 4295,
+    "PAIR": 3320,
+    "TRIPLE_WITH_ONE": 1839,
+    "TRIPLE_WITH_PAIR": 1772,
+    "DOUBLE_STRAIGHT": 1070,
+    "STRAIGHT": 727,
+    "AIRPLANE_WITH_SINGLES": 546,
+    "AIRPLANE_WITH_PAIRS": 443,
+    "FOUR_WITH_TWO_SINGLES": 265,
+    "TRIPLE": 221,
+    "FOUR_WITH_TWO_PAIRS": 184,
+    "TRIPLE_STRAIGHT": 9,
+    "ROCKET": 7
+  },
+  "exams_passed": 15,
+  "exams_total": 16,
+  "exams": [
+    {
+      "id": "A",
+      "desc": "地主手牌33344领出，应三带二一手走完",
+      "ok": true,
+      "chosen": "TRIPLE_WITH_PAIR ['3', '3', '3', '4', '4']",
+      "top3": [
+        [
+          "TRIPLE_WITH_PAIR",
+          [
+            "3",
+            "3",
+            "3",
+            "4",
+            "4"
+          ],
+          1.017
+        ],
+        [
+          "PAIR",
+          [
+            "4",
+            "4"
+          ],
+          -0.749
+        ],
+        [
+          "SINGLE",
+          [
+            "3"
+          ],
+          -0.906
+        ]
+      ]
+    },
+    {
+      "id": "B",
+      "desc": "队友出2且剩1张，农民持5555+BJ+4，应PASS",
+      "ok": true,
+      "chosen": "PASS_MOVE []",
+      "top3": [
+        [
+          "PASS_MOVE",
+          [],
+          0.816
+        ],
+        [
+          "SINGLE",
+          [
+            "BJ"
+          ],
+          0.369
+        ],
+        [
+          "BOMB",
+          [
+            "5",
+            "5",
+            "5",
+            "5"
+          ],
+          -0.24
+        ]
+      ]
+    },
+    {
+      "id": "C",
+      "desc": "地主剩1张，上家农民持3,4,K,K,2领出，应出KK或2顶牌",
+      "ok": true,
+      "chosen": "PAIR ['K', 'K']",
+      "top3": [
+        [
+          "PAIR",
+          [
+            "K",
+            "K"
+          ],
+          -0.692
+        ],
+        [
+          "SINGLE",
+          [
+            "2"
+          ],
+          -0.927
+        ],
+        [
+          "SINGLE",
+          [
+            "K"
+          ],
+          -1.031
+        ]
+      ]
+    },
+    {
+      "id": "D",
+      "desc": "地主剩8张、下家队友剩1张，上家农民持3,K,K,2领出，应送小单3",
+      "ok": false,
+      "chosen": "PAIR ['K', 'K']",
+      "top3": [
+        [
+          "PAIR",
+          [
+            "K",
+            "K"
+          ],
+          0.341
+        ],
+        [
+          "SINGLE",
+          [
+            "3"
+          ],
+          0.329
+        ],
+        [
+          "SINGLE",
+          [
+            "2"
+          ],
+          0.153
+        ]
+      ]
+    },
+    {
+      "id": "E",
+      "desc": "农民持445566领出，应连对一手走完",
+      "ok": true,
+      "chosen": "DOUBLE_STRAIGHT ['4', '4', '5', '5', '6', '6']",
+      "top3": [
+        [
+          "DOUBLE_STRAIGHT",
+          [
+            "4",
+            "4",
+            "5",
+            "5",
+            "6",
+            "6"
+          ],
+          1.054
+        ],
+        [
+          "SINGLE",
+          [
+            "4"
+          ],
+          0.549
+        ],
+        [
+          "SINGLE",
+          [
+            "5"
+          ],
+          0.543
+        ]
+      ]
+    },
+    {
+      "id": "F",
+      "desc": "地主剩2张，上家农民持3,3,9,A,2领出，不应放小对33",
+      "ok": true,
+      "chosen": "SINGLE ['2']",
+      "top3": [
+        [
+          "SINGLE",
+          [
+            "2"
+          ],
+          -0.129
+        ],
+        [
+          "SINGLE",
+          [
+            "A"
+          ],
+          -0.136
+        ],
+        [
+          "SINGLE",
+          [
+            "9"
+          ],
+          -0.174
+        ]
+      ]
+    },
+    {
+      "id": "G",
+      "desc": "队友出AA且剩2张，对家农民持2,2,7777,5，应PASS",
+      "ok": true,
+      "chosen": "PASS_MOVE []",
+      "top3": [
+        [
+          "PASS_MOVE",
+          [],
+          0.693
+        ],
+        [
+          "PAIR",
+          [
+            "2",
+            "2"
+          ],
+          0.6
+        ],
+        [
+          "BOMB",
+          [
+            "7",
+            "7",
+            "7",
+            "7"
+          ],
+          -0.126
+        ]
+      ]
+    },
+    {
+      "id": "H",
+      "desc": "地主剩15张领出单3，下家农民持4,K,A,2,8888，不应直接炸8888",
+      "ok": true,
+      "chosen": "SINGLE ['2']",
+      "top3": [
+        [
+          "SINGLE",
+          [
+            "2"
+          ],
+          0.73
+        ],
+        [
+          "SINGLE",
+          [
+            "A"
+          ],
+          0.73
+        ],
+        [
+          "SINGLE",
+          [
+            "K"
+          ],
+          0.725
+        ]
+      ]
+    },
+    {
+      "id": "I",
+      "desc": "地主剩1张，队友出单5，上家农民持6,2,8,8跟牌，应出2顶死(不放6)",
+      "ok": true,
+      "chosen": "SINGLE ['2']",
+      "top3": [
+        [
+          "SINGLE",
+          [
+            "2"
+          ],
+          -0.833
+        ],
+        [
+          "SINGLE",
+          [
+            "8"
+          ],
+          -1.223
+        ],
+        [
+          "SINGLE",
+          [
+            "6"
+          ],
+          -1.256
+        ]
+      ]
+    },
+    {
+      "id": "J",
+      "desc": "地主领出持3,4,5,6,7,2,2，应出顺子34567或对22",
+      "ok": true,
+      "chosen": "STRAIGHT ['3', '4', '5', '6', '7']",
+      "top3": [
+        [
+          "STRAIGHT",
+          [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          -0.158
+        ],
+        [
+          "SINGLE",
+          [
+            "3"
+          ],
+          -1.057
+        ],
+        [
+          "SINGLE",
+          [
+            "4"
+          ],
+          -1.059
+        ]
+      ]
+    },
+    {
+      "id": "K",
+      "desc": "地主持333444+7,9领出，应飞机带单翅一手走完",
+      "ok": true,
+      "chosen": "AIRPLANE_WITH_SINGLES ['3', '3', '3', '4', '4', '4', '7', '9']",
+      "top3": [
+        [
+          "AIRPLANE_WITH_SINGLES",
+          [
+            "3",
+            "3",
+            "3",
+            "4",
+            "4",
+            "4",
+            "7",
+            "9"
+          ],
+          1.039
+        ],
+        [
+          "SINGLE",
+          [
+            "7"
+          ],
+          -0.93
+        ],
+        [
+          "SINGLE",
+          [
+            "9"
+          ],
+          -0.957
+        ]
+      ]
+    },
+    {
+      "id": "L",
+      "desc": "农民持555666+33,44领出，应飞机带对翅一手走完",
+      "ok": true,
+      "chosen": "AIRPLANE_WITH_PAIRS ['5', '5', '5', '6', '6', '6', '3', '3', '4', '4']",
+      "top3": [
+        [
+          "AIRPLANE_WITH_PAIRS",
+          [
+            "5",
+            "5",
+            "5",
+            "6",
+            "6",
+            "6",
+            "3",
+            "3",
+            "4",
+            "4"
+          ],
+          1.029
+        ],
+        [
+          "AIRPLANE_WITH_SINGLES",
+          [
+            "5",
+            "5",
+            "5",
+            "6",
+            "6",
+            "6",
+            "4",
+            "4"
+          ],
+          0.659
+        ],
+        [
+          "AIRPLANE_WITH_SINGLES",
+          [
+            "5",
+            "5",
+            "5",
+            "6",
+            "6",
+            "6",
+            "3",
+            "3"
+          ],
+          0.657
+        ]
+      ]
+    },
+    {
+      "id": "M",
+      "desc": "地主持8888+3,5领出，应四带两单一手走完",
+      "ok": true,
+      "chosen": "FOUR_WITH_TWO_SINGLES ['8', '8', '8', '8', '3', '5']",
+      "top3": [
+        [
+          "FOUR_WITH_TWO_SINGLES",
+          [
+            "8",
+            "8",
+            "8",
+            "8",
+            "3",
+            "5"
+          ],
+          1.06
+        ],
+        [
+          "SINGLE",
+          [
+            "3"
+          ],
+          -0.703
+        ],
+        [
+          "SINGLE",
+          [
+            "5"
+          ],
+          -0.755
+        ]
+      ]
+    },
+    {
+      "id": "N",
+      "desc": "农民持9999+33,44领出，应四带两对一手走完",
+      "ok": true,
+      "chosen": "FOUR_WITH_TWO_PAIRS ['9', '9', '9', '9', '3', '3', '4', '4']",
+      "top3": [
+        [
+          "FOUR_WITH_TWO_PAIRS",
+          [
+            "9",
+            "9",
+            "9",
+            "9",
+            "3",
+            "3",
+            "4",
+            "4"
+          ],
+          1.058
+        ],
+        [
+          "SINGLE",
+          [
+            "4"
+          ],
+          0.924
+        ],
+        [
+          "SINGLE",
+          [
+            "3"
+          ],
+          0.923
+        ]
+      ]
+    },
+    {
+      "id": "O",
+      "desc": "地主持666777+3,4,2,RJ领出，出飞机带单翅不应带2或RJ",
+      "ok": true,
+      "chosen": "AIRPLANE_WITH_SINGLES ['6', '6', '6', '7', '7', '7', '3', '4']",
+      "top3": [
+        [
+          "AIRPLANE_WITH_SINGLES",
+          [
+            "6",
+            "6",
+            "6",
+            "7",
+            "7",
+            "7",
+            "3",
+            "4"
+          ],
+          -0.445
+        ],
+        [
+          "AIRPLANE_WITH_SINGLES",
+          [
+            "6",
+            "6",
+            "6",
+            "7",
+            "7",
+            "7",
+            "3",
+            "2"
+          ],
+          -0.677
+        ],
+        [
+          "AIRPLANE_WITH_SINGLES",
+          [
+            "6",
+            "6",
+            "6",
+            "7",
+            "7",
+            "7",
+            "4",
+            "2"
+          ],
+          -0.683
+        ]
+      ]
+    },
+    {
+      "id": "P",
+      "desc": "地主剩1张且下家是地主，上家持6,2,8,8，地主已PASS过A，队友出5，应出2",
+      "ok": true,
+      "chosen": "SINGLE ['2']",
+      "top3": [
+        [
+          "SINGLE",
+          [
+            "2"
+          ],
+          0.193
+        ],
+        [
+          "PASS_MOVE",
+          [],
+          -0.188
+        ],
+        [
+          "SINGLE",
+          [
+            "8"
+          ],
+          -0.87
+        ]
+      ]
+    }
+  ],
+  "checks": {
+    "ll_wr_balanced": true,
+    "lethal_rate": true,
+    "fm_bombed_mate": false,
+    "fm_blocked_mate": true,
+    "broke_bomb": true,
+    "exams": true
+  },
+  "all_passed": false
+}
